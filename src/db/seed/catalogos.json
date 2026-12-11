@@ -1,0 +1,1238 @@
+{
+ "tiposInversion": [
+  {
+   "categoria": "C1",
+   "nombre": "Crecimiento"
+  },
+  {
+   "categoria": "C2",
+   "nombre": "Productividad"
+  },
+  {
+   "categoria": "C1",
+   "nombre": "Innovación"
+  },
+  {
+   "categoria": "C3",
+   "nombre": "Calidad"
+  },
+  {
+   "categoria": "C3",
+   "nombre": "Normatividad"
+  },
+  {
+   "categoria": "C4",
+   "nombre": "Mantenimiento Mayor"
+  },
+  {
+   "categoria": "C4",
+   "nombre": "Reposición"
+  },
+  {
+   "categoria": "NA",
+   "nombre": "Licencias/Software"
+  },
+  {
+   "categoria": "C3",
+   "nombre": "Sostenibilidad"
+  },
+  {
+   "categoria": "C4",
+   "nombre": "Continuidad"
+  },
+  {
+   "categoria": "C4",
+   "nombre": "Seguridad"
+  }
+ ],
+ "ubicaciones": [
+  {
+   "nombre": "AbasTrans",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "AbasTrans"
+  },
+  {
+   "nombre": "Acaponeta",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Acapulco",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Acuario",
+   "agrupacion": "Oficina",
+   "tipo": "Oficina",
+   "zona": "Corporativo"
+  },
+  {
+   "nombre": "Aguascalientes",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Almanara",
+   "agrupacion": "Oficina",
+   "tipo": "Oficina",
+   "zona": "Corporativo"
+  },
+  {
+   "nombre": "Altamirano",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Ameca",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Apatzingán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Apodaca",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Atizapán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Autlán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Bernardo Reyes",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Caborca",
+   "agrupacion": "Crossdock",
+   "tipo": "Crossdock",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Campeche",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Cancún",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Cárdenas",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Casas Grandes",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Cd. Acuña",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Cd. del Carmen",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Cd. Guzmán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Cd. Juárez",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Cd. Mante",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Cd. Obregón",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Cd. Valles",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Cd. Victoria",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Celaya",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Chalco",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Chetumal",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Chihuahua",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Chilapa",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Chilpancingo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "CID",
+   "agrupacion": "Oficina",
+   "tipo": "Oficina",
+   "zona": "Corporativo"
+  },
+  {
+   "nombre": "CII",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "CII"
+  },
+  {
+   "nombre": "CII Derivados",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CII"
+  },
+  {
+   "nombre": "CII UHT",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CII"
+  },
+  {
+   "nombre": "CIL",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL Acopio",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL Derivados",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL I+D",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL Pasteurizado",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL Quesos",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL Tecnopack",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "CIL UHT",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "CIL"
+  },
+  {
+   "nombre": "Coatzacoalcos",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Colima",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Comitán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Cozumel",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Cruz Grande",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "CTO Central",
+   "agrupacion": "Zona",
+   "tipo": "Zona",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Cuauhtémoc",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Cuautla",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Cuernavaca",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Culiacán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Delicias",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Dolores",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Durango 2",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Elopak",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Elopak"
+  },
+  {
+   "nombre": "Emiliano Zapata",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Ensenada",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Escobedo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Fortín",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Fresnillo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Gómez Palacio",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Gpe. Victoria",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Guadalupe",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Guamúchil",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Guasave",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Hermosillo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Huajuapan",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Huejutla",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Iguala",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Irapuato",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Ixtepec",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Jerez",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "La Cruz",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "La Paz",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "La Piedad",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Lacsa Gómez",
+   "agrupacion": "Oficina",
+   "tipo": "Oficina",
+   "zona": "Corporativo"
+  },
+  {
+   "nombre": "Lázaro Cárdenas",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "León",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "León 2",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Linares",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Los Cabos",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Los Mochis",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "MABE",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "MABE"
+  },
+  {
+   "nombre": "Magdalena",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Manzanillo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Martínez de la Torre",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Matamoros",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Matehuala",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Mazatlán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Mérida",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Mexicali",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Mixcoac",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Monclova",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Monterrey",
+   "agrupacion": "Oficina",
+   "tipo": "Oficina",
+   "zona": "Corporativo"
+  },
+  {
+   "nombre": "Morelia",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Nacional",
+   "agrupacion": "Nacional",
+   "tipo": "Nacional",
+   "zona": "Nacional"
+  },
+  {
+   "nombre": "Nacional",
+   "agrupacion": "Nacional",
+   "tipo": "Nacional",
+   "zona": "Nacional"
+  },
+  {
+   "nombre": "Naucalpan",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Nogales",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "NOR Central",
+   "agrupacion": "Zona",
+   "tipo": "Zona",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "NTE Central",
+   "agrupacion": "Zona",
+   "tipo": "Zona",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Nuevo Laredo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Oaxaca",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "OCC Central",
+   "agrupacion": "Zona",
+   "tipo": "Zona",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Ometepec",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Pachuca",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Parral",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Piedras Negras",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Pinotepa",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Playa del Carmen",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Pochutla",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Poza Rica",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Pta. Ags.",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Aguascalientes"
+  },
+  {
+   "nombre": "Pta. Ags.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Ags."
+  },
+  {
+   "nombre": "Pta. Gdl.",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Guadalajara"
+  },
+  {
+   "nombre": "Pta. Gdl.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Gdl."
+  },
+  {
+   "nombre": "Pta. Gdl. Soplado",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Guadalajara"
+  },
+  {
+   "nombre": "Pta. Méx.",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. México"
+  },
+  {
+   "nombre": "Pta. Méx.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Méx."
+  },
+  {
+   "nombre": "Pta. Méx. Soplado",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. México"
+  },
+  {
+   "nombre": "Pta. Obr.",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Obregón"
+  },
+  {
+   "nombre": "Pta. Obr.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Obr."
+  },
+  {
+   "nombre": "Pta. Obr.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Obr."
+  },
+  {
+   "nombre": "Pta. Obr. Soplado",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Obregón"
+  },
+  {
+   "nombre": "Pta. Tecate",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Tecate"
+  },
+  {
+   "nombre": "Pta. Tecate",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Tecate"
+  },
+  {
+   "nombre": "Pta. Tecate Soplado",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Tecate"
+  },
+  {
+   "nombre": "Pta. Tiz.",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Tizayuca"
+  },
+  {
+   "nombre": "Pta. Tiz.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Tiz."
+  },
+  {
+   "nombre": "Pta. Ver.",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "Pta. Veracruz"
+  },
+  {
+   "nombre": "Pta. Ver.",
+   "agrupacion": "Almacén",
+   "tipo": "Almacén",
+   "zona": "Pta. Ver."
+  },
+  {
+   "nombre": "Puebla",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Puebla 2",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Puerto Vallarta",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Querétaro",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Reyes",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Reynosa",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Río Blanco",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Río Grande",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Río Verde",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Sabinas",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Saltillo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "San Juan del Río",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "San Marcos",
+   "agrupacion": "Planta",
+   "tipo": "Planta",
+   "zona": "San Marcos"
+  },
+  {
+   "nombre": "Santiago Papasquiaro",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Setylsa CII",
+   "agrupacion": "LOG.",
+   "tipo": "Setylsa",
+   "zona": "Setylsa"
+  },
+  {
+   "nombre": "Setylsa CIL",
+   "agrupacion": "LOG.",
+   "tipo": "Setylsa",
+   "zona": "Setylsa"
+  },
+  {
+   "nombre": "Setylsa CIL/CII",
+   "agrupacion": "LOG.",
+   "tipo": "Setylsa",
+   "zona": "Setylsa"
+  },
+  {
+   "nombre": "Setylsa GP",
+   "agrupacion": "LOG.",
+   "tipo": "Setylsa",
+   "zona": "Setylsa"
+  },
+  {
+   "nombre": "Setylsa Taller",
+   "agrupacion": "LOG.",
+   "tipo": "Setylsa",
+   "zona": "Setylsa"
+  },
+  {
+   "nombre": "Sn. Andrés",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Sn. Luis Potosí",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Sn. Luis Potosí 2",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Sta. Catarina",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Sta. Clara",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Sta. María del Río",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "SUR Central",
+   "agrupacion": "Zona",
+   "tipo": "Zona",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Taller Central OCC",
+   "agrupacion": "LOG.",
+   "tipo": "Taller",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Taller Central VDM",
+   "agrupacion": "LOG.",
+   "tipo": "Taller",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Tampico",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Noreste"
+  },
+  {
+   "nombre": "Tapachula",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Taxco",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Tecamac",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Tehuacán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Tepatitlán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Tepíc",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Texcoco",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Tijuana",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Tijuana 2",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Tláhuac 2",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Tlajomulco",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Tlapa",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Tlaquepaque",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Tlaxcala",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Toluca",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Torreón",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Tula",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  },
+  {
+   "nombre": "Tultitlán",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Tuxpan",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Tuxtepec",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Tuxtla Gutiérrez",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Uriangato",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Uruapan",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Valladolid",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Valle Norte",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Valle Sur",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "VDM Central",
+   "agrupacion": "Zona",
+   "tipo": "Zona",
+   "zona": "Valle de México"
+  },
+  {
+   "nombre": "Veracruz",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Villahermosa",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Vte. Guerrero",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Xalapa",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Sur"
+  },
+  {
+   "nombre": "Zacatecas",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Norte"
+  },
+  {
+   "nombre": "Zamora",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Zapopan",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Occidente"
+  },
+  {
+   "nombre": "Zihuatanejo",
+   "agrupacion": "LOG.",
+   "tipo": "Cedis",
+   "zona": "Centro"
+  }
+ ]
+}
