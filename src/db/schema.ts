@@ -12,6 +12,14 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import {
+  CATEGORIAS,
+  ESTATUS,
+  ESTATUS_REQUERIMIENTO,
+  TIPOS_REQUERIMIENTO,
+} from "../lib/constantes";
+
+export { CATEGORIAS, ESTATUS, ESTATUS_REQUERIMIENTO, TIPOS_REQUERIMIENTO };
 
 const ahora = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 const creado = () =>
@@ -100,8 +108,6 @@ export const verification = sqliteTable("verification", {
 
 /* ───────────────────────────── Catálogos ───────────────────────────── */
 
-export const CATEGORIAS = ["C1", "C2", "C3", "C4", "NA"] as const;
-
 export const ubicaciones = sqliteTable(
   "ubicaciones",
   {
@@ -125,15 +131,6 @@ export const tiposInversion = sqliteTable("tipos_inversion", {
 });
 
 /* ───────────────────────────── Proyectos ───────────────────────────── */
-
-export const ESTATUS = [
-  "Identificado",
-  "Elaborando BC",
-  "Liberación",
-  "En ejecución",
-  "Finalizado",
-  "Cancelado",
-] as const;
 
 export const proyectos = sqliteTable(
   "proyectos",
@@ -204,20 +201,6 @@ export const adjuntos = sqliteTable("adjuntos", {
   tamanoBytes: integer("tamano_bytes"),
   createdAt: creado(),
 });
-
-export const ESTATUS_REQUERIMIENTO = [
-  "Pendiente",
-  "En proceso",
-  "Cubierto",
-] as const;
-export const TIPOS_REQUERIMIENTO = [
-  "Equipo",
-  "Obra civil",
-  "Permiso",
-  "Personal",
-  "TI",
-  "Otro",
-] as const;
 
 export const requerimientos = sqliteTable(
   "requerimientos",

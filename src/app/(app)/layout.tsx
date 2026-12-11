@@ -10,7 +10,12 @@ async function Encabezado() {
   const enlaces = [
     { href: "/", texto: "Dashboard" },
     { href: "/proyectos", texto: "Proyectos" },
-    ...(usuario.rol === "admin" ? [{ href: "/usuarios", texto: "Usuarios" }] : []),
+    ...(usuario.rol === "admin"
+      ? [
+          { href: "/catalogos", texto: "Catálogos" },
+          { href: "/usuarios", texto: "Usuarios" },
+        ]
+      : []),
   ];
   return (
     <>
