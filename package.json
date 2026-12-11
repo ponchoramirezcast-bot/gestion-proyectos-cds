@@ -12,7 +12,7 @@
     "db:seed": "tsx src/db/seed/index.ts",
     "test": "tsx --test src/**/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "build:vercel": "drizzle-kit migrate && tsx src/db/seed/index.ts && next build"
+    "build:vercel": "if [ \"$VERCEL_ENV\" = \"production\" ]; then drizzle-kit migrate && tsx src/db/seed/index.ts; fi && next build"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
