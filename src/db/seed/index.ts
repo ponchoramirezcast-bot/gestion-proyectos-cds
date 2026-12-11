@@ -2,8 +2,9 @@
  * Carga inicial: catálogos (Hoja2 de BD Dash.xlsx) y el primer Admin.
  * Uso: ADMIN_EMAIL=... ADMIN_PASSWORD=... ADMIN_NAME=... npm run db:seed
  * Se puede correr varias veces: no duplica nada.
+ * Si el Admin olvida su contraseña: ADMIN_RESET_PASSWORD=1 la regresa a ADMIN_PASSWORD.
  */
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db, schema } from "../index";
 import { auth } from "../../lib/auth";
 import catalogos from "./catalogos.json";
@@ -49,6 +50,17 @@ async function main() {
         },
       });
       console.log(`Admin creado: ${email}`);
+    } else if (process.env.ADMIN_RESET_PASSWORD === "1") {
+      // Recuperación: vuelve a poner ADMIN_PASSWORD como contraseña temporal.
+      const ctx = await auth.$context;
+      const hash = await ctx.password.hash(password);
+      await db
+        .update(schema.account)
+        .set({ password: hash })
+        .where(and(eq(schema.account.userId, existe[0].id), eq(schema.account.providerId, "credential")));
+      await db.update(schema.user).set({ debeCambiarPassword: true }).where(eq(schema.user.id, existe[0].id));
+      await db.delete(schema.session).where(eq(schema.session.userId, existe[0].id));
+      console.log(`Contraseña del admin ${email} restablecida a ADMIN_PASSWORD.`);
     } else {
       console.log(`El admin ${email} ya existía.`);
     }

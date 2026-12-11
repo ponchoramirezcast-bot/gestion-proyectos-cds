@@ -1,9 +1,8 @@
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import { obtenerSesion } from "@/lib/sesion";
 import { FormularioContrasena } from "./formulario";
 
-async function Contenido() {
+export default async function CambiarContrasenaPage() {
   const sesion = await obtenerSesion();
   if (!sesion) redirect("/login");
   return (
@@ -21,10 +20,3 @@ async function Contenido() {
   );
 }
 
-export default function CambiarContrasenaPage() {
-  return (
-    <Suspense>
-      <Contenido />
-    </Suspense>
-  );
-}
