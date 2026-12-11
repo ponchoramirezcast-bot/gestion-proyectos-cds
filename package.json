@@ -11,7 +11,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/db/seed/index.ts",
     "test": "tsx --test src/**/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:vercel": "drizzle-kit migrate && tsx src/db/seed/index.ts && next build"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
