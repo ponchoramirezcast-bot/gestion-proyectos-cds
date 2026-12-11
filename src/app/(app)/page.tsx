@@ -2,7 +2,7 @@ import { db, schema } from "@/db";
 import { estaEnRiesgo } from "@/lib/riesgo";
 import { requerirUsuario } from "@/lib/sesion";
 
-const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
+import { mxn } from "@/lib/formato";
 
 export default async function DashboardPage() {
   await requerirUsuario();
