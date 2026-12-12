@@ -1,15 +1,16 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { db, schema } from "@/db";
+import { archivosDisponibles, borrarArchivos, guardarArchivo, MAX_POR_AVANCE, validarArchivo } from "@/lib/archivos";
 import { ESTATUS_REQUERIMIENTO, TIPOS_REQUERIMIENTO } from "@/lib/constantes";
 import { puedeEditar } from "@/lib/proyectos";
 import { hoyMx } from "@/lib/riesgo";
 import { requerirUsuario } from "@/lib/sesion";
 
-export type Resultado = { ok: boolean; mensaje: string } | null;
+export type Resultado = { ok: boolean; mensaje: string; avanceId?: number } | null;
 
 const texto = z.string().trim();
 const opcional = texto.transform((v) => v || null);
@@ -49,15 +50,71 @@ export async function registrarAvance(proyectoId: number, _p: Resultado, formDat
   const r = avanceSchema.safeParse(datos(formData));
   if (!r.success) return { ok: false, mensaje: r.error.issues[0].message };
   if (r.data.fecha > hoyMx()) return { ok: false, mensaje: "La fecha del avance no puede ser futura." };
-  await db.insert(schema.avances).values({ ...r.data, proyectoId, autorId: usuario.id });
+  const [nuevo] = await db
+    .insert(schema.avances)
+    .values({ ...r.data, proyectoId, autorId: usuario.id })
+    .returning({ id: schema.avances.id });
   refresh();
-  return { ok: true, mensaje: "Avance registrado." };
+  return { ok: true, mensaje: "Avance registrado.", avanceId: nuevo.id };
 }
 
 export async function borrarAvance(proyectoId: number, avanceId: number) {
-  const usuario = await requerirUsuario(["admin"]);
-  void usuario;
-  await db.delete(schema.avances).where(and(eq(schema.avances.id, avanceId), eq(schema.avances.proyectoId, proyectoId)));
+  await requerirUsuario(["admin"]);
+  const archivos = await db
+    .select({ url: schema.adjuntos.url })
+    .from(schema.adjuntos)
+    .innerJoin(schema.avances, eq(schema.adjuntos.avanceId, schema.avances.id))
+    .where(and(eq(schema.avances.id, avanceId), eq(schema.avances.proyectoId, proyectoId)));
+  const borrado = await db
+    .delete(schema.avances)
+    .where(and(eq(schema.avances.id, avanceId), eq(schema.avances.proyectoId, proyectoId)))
+    .returning({ id: schema.avances.id });
+  // Por si la base no aplica ON DELETE CASCADE, borramos también las filas de archivos.
+  if (borrado.length) await db.delete(schema.adjuntos).where(eq(schema.adjuntos.avanceId, avanceId));
+  await borrarArchivos(archivos.map((a) => a.url));
+  refresh();
+}
+
+/* ───────────── Archivos de avances ───────────── */
+
+/** Sube UN archivo a un avance. El navegador la llama una vez por archivo (límite de 4.5 MB por petición). */
+export async function subirAdjunto(proyectoId: number, avanceId: number, formData: FormData): Promise<Resultado> {
+  await editor(proyectoId);
+  if (!archivosDisponibles()) return { ok: false, mensaje: "El almacén de archivos no está configurado." };
+  const archivo = formData.get("archivo");
+  if (!(archivo instanceof File)) return { ok: false, mensaje: "No llegó ningún archivo." };
+  const error = validarArchivo(archivo);
+  if (error) return { ok: false, mensaje: `${archivo.name}: ${error}` };
+
+  const [avance] = await db
+    .select({ id: schema.avances.id })
+    .from(schema.avances)
+    .where(and(eq(schema.avances.id, avanceId), eq(schema.avances.proyectoId, proyectoId)));
+  if (!avance) return { ok: false, mensaje: "El avance no existe." };
+  const [{ n }] = await db.select({ n: count() }).from(schema.adjuntos).where(eq(schema.adjuntos.avanceId, avanceId));
+  if (n >= MAX_POR_AVANCE) return { ok: false, mensaje: `Máximo ${MAX_POR_AVANCE} archivos por avance.` };
+
+  const ruta = await guardarArchivo(proyectoId, avanceId, archivo);
+  await db.insert(schema.adjuntos).values({
+    avanceId,
+    url: ruta,
+    nombre: archivo.name.slice(0, 200),
+    tipoMime: archivo.type,
+    tamanoBytes: archivo.size,
+  });
+  return { ok: true, mensaje: `${archivo.name} subido.` };
+}
+
+export async function borrarAdjunto(proyectoId: number, adjuntoId: number) {
+  await editor(proyectoId);
+  const [a] = await db
+    .select({ id: schema.adjuntos.id, url: schema.adjuntos.url })
+    .from(schema.adjuntos)
+    .innerJoin(schema.avances, eq(schema.adjuntos.avanceId, schema.avances.id))
+    .where(and(eq(schema.adjuntos.id, adjuntoId), eq(schema.avances.proyectoId, proyectoId)));
+  if (!a) return;
+  await db.delete(schema.adjuntos).where(eq(schema.adjuntos.id, a.id));
+  await borrarArchivos([a.url]);
   refresh();
 }
 

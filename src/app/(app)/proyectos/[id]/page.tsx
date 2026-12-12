@@ -12,8 +12,10 @@ import { hoyMx } from "@/lib/riesgo";
 import { GraficaAvance } from "./grafica-avance";
 import {
   agregarHito, agregarRequerimiento, borrarAvance, borrarHito, borrarRequerimiento,
-  cambiarEstatusRequerimiento, comentar, marcarHito, registrarAvance,
+  borrarAdjunto, cambiarEstatusRequerimiento, comentar, marcarHito, registrarAvance, subirAdjunto,
 } from "./seguimiento-acciones";
+import { FormularioAvance } from "./formulario-avance";
+import { archivosDisponibles, esImagen } from "@/lib/archivos";
 import { BotonAccion, FormularioSimple, SelectorAccion } from "./seguimiento-ui";
 
 const PESTANAS = [
@@ -48,7 +50,7 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
   const { p } = fila;
 
   const autor = alias(schema.user, "autor");
-  const [avances, requerimientos, hitos, comentarios] = await Promise.all([
+  const [avances, requerimientos, hitos, comentarios, adjuntos] = await Promise.all([
     db
       .select({ a: schema.avances, autor: autor.name })
       .from(schema.avances)
@@ -63,7 +65,14 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
       .leftJoin(autor, eq(schema.comentarios.autorId, autor.id))
       .where(eq(schema.comentarios.proyectoId, id))
       .orderBy(desc(schema.comentarios.id)),
+    db
+      .select({ id: schema.adjuntos.id, avanceId: schema.adjuntos.avanceId, nombre: schema.adjuntos.nombre, tipoMime: schema.adjuntos.tipoMime })
+      .from(schema.adjuntos)
+      .innerJoin(schema.avances, eq(schema.adjuntos.avanceId, schema.avances.id))
+      .where(eq(schema.avances.proyectoId, id))
+      .orderBy(asc(schema.adjuntos.id)),
   ]);
+  const adjuntosPorAvance = Map.groupBy(adjuntos, (a) => a.avanceId);
   const ultimo = avances[0]?.a;
   const editable = puedeEditar(usuario, p);
   const conteo: Record<Pestana, number> = {
@@ -167,13 +176,17 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
       {tab === "avances" && (
         <section className="space-y-4">
           {editable && (
-            <FormularioSimple accion={registrarAvance.bind(null, id)} boton="Registrar avance" className="tarjeta grid gap-3 md:grid-cols-4">
+            <FormularioAvance
+              registrar={registrarAvance.bind(null, id)}
+              subir={subirAdjunto.bind(null, id)}
+              permiteArchivos={archivosDisponibles()}
+            >
               <div><label className="etiqueta">Fecha</label><input type="date" name="fecha" defaultValue={hoyMx()} max={hoyMx()} required className="campo" /></div>
               <div><label className="etiqueta">% de avance</label><input type="number" name="porcentaje" min={0} max={100} step={1} defaultValue={avance} required className="campo" /></div>
               <div className="md:col-span-2"><label className="etiqueta">Ejercido acumulado (MXN)</label><input name="ejercidoMxn" inputMode="decimal" defaultValue={ultimo?.ejercidoMxn ?? ""} className="campo" /></div>
               <div className="md:col-span-2"><label className="etiqueta">¿Qué se hizo?</label><textarea name="comentario" required rows={2} className="campo" /></div>
               <div className="md:col-span-2"><label className="etiqueta">Siguiente paso</label><textarea name="siguientePaso" rows={2} className="campo" /></div>
-            </FormularioSimple>
+            </FormularioAvance>
           )}
           {avances.length > 1 && (
             <div className="tarjeta">
@@ -196,6 +209,30 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
                   </div>
                   <p className="mt-2 whitespace-pre-line">{a.comentario}</p>
                   {a.siguientePaso && <p className="mt-1 text-sm text-slate-600"><strong>Siguiente paso:</strong> {a.siguientePaso}</p>}
+                  {adjuntosPorAvance.get(a.id) && (
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      {adjuntosPorAvance.get(a.id)!.map((f) => (
+                        <div key={f.id} className="group relative">
+                          <a href={`/api/archivos/${f.id}`} target="_blank" rel="noopener" title={f.nombre}>
+                            {esImagen(f.tipoMime) && f.tipoMime !== "image/heic" && f.tipoMime !== "image/heif" ? (
+                              // eslint-disable-next-line @next/next/no-img-element -- archivo privado servido por nuestra ruta
+                              <img src={`/api/archivos/${f.id}`} alt={f.nombre} loading="lazy" className="h-24 w-24 rounded border object-cover" />
+                            ) : (
+                              <span className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded border bg-slate-50 p-2 text-center text-xs text-slate-600">
+                                <span className="text-2xl">📄</span>
+                                <span className="line-clamp-2 break-all">{f.nombre}</span>
+                              </span>
+                            )}
+                          </a>
+                          {editable && (
+                            <span className="absolute right-1 top-1">
+                              <BotonAccion accion={borrarAdjunto.bind(null, id, f.id)} confirmar={`¿Borrar ${f.nombre}?`} className="rounded bg-white/90 px-1.5 text-xs text-red-600 shadow">✕</BotonAccion>
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>
