@@ -1,0 +1,1 @@
+ALTER TABLE `user` ADD `recuperacion_solicitada_at` integer;

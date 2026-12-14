@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { CampoContrasena } from "@/components/campo-contrasena";
 import { cambiarContrasena } from "./acciones";
 
 export function FormularioContrasena() {
@@ -14,7 +15,7 @@ export function FormularioContrasena() {
       ].map(([name, label, ac]) => (
         <div key={name}>
           <label className="etiqueta" htmlFor={name}>{label}</label>
-          <input id={name} name={name} type="password" required className="campo" autoComplete={ac} />
+          <CampoContrasena id={name} name={name} required autoComplete={ac} />
         </div>
       ))}
       {error && <p className="text-sm text-red-600">{error}</p>}

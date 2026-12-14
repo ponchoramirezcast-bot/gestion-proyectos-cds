@@ -1,22 +1,24 @@
+import { isNotNull } from "drizzle-orm";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BotonSalir } from "@/components/boton-salir";
 import { MenuInferior, MenuLateral, type Enlace } from "@/components/menu";
 import { BotonTema } from "@/components/tema";
+import { db, schema } from "@/db";
 import { ETIQUETA_ROL } from "@/lib/permisos";
 import { requerirUsuario } from "@/lib/sesion";
 
 type Usuario = Awaited<ReturnType<typeof requerirUsuario>>;
 
-function enlacesPara(usuario: Usuario): Enlace[] {
+function enlacesPara(usuario: Usuario, solicitudes: number): Enlace[] {
   return [
     { href: "/", texto: "Dashboard", icono: "dashboard" },
     { href: "/proyectos", texto: "Proyectos", icono: "proyectos" },
     ...(usuario.rol === "admin"
       ? ([
           { href: "/catalogos", texto: "Catálogos", icono: "catalogos" },
-          { href: "/usuarios", texto: "Usuarios", icono: "usuarios" },
+          { href: "/usuarios", texto: "Usuarios", icono: "usuarios", aviso: solicitudes },
         ] satisfies Enlace[])
       : []),
   ];
@@ -44,7 +46,10 @@ const CATEGORIAS = [
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   // Sin sesión válida, el servidor redirige al login antes de mostrar nada.
   const usuario = await requerirUsuario();
-  const enlaces = enlacesPara(usuario);
+  // Solicitudes de "Olvidé mi contraseña" pendientes (solo las ve el admin).
+  const solicitudes =
+    usuario.rol === "admin" ? await db.$count(schema.user, isNotNull(schema.user.recuperacionSolicitadaAt)) : 0;
+  const enlaces = enlacesPara(usuario, solicitudes);
   const botonOscuro = "border-white/20 text-white hover:bg-white/10";
 
   return (

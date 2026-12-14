@@ -49,6 +49,8 @@ export const user = sqliteTable("user", {
   debeCambiarPassword: integer("debe_cambiar_password", { mode: "boolean" })
     .notNull()
     .default(false),
+  /** Cuándo pidió "Olvidé mi contraseña" desde el login (null = sin solicitud pendiente) */
+  recuperacionSolicitadaAt: integer("recuperacion_solicitada_at", { mode: "timestamp_ms" }),
   createdAt: creado(),
   updatedAt: actualizado(),
 });
