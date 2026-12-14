@@ -3,9 +3,11 @@ import { alias } from "drizzle-orm/sqlite-core";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db, schema } from "@/db";
-import { fecha, mxn } from "@/lib/formato";
+import { fecha, mxn, mxnCorto } from "@/lib/formato";
+import { IconoAtras } from "@/components/iconos";
+import { cuandoVence, ESTILO_SEMAFORO, PuntoSemaforo } from "@/components/semaforo";
 import { puedeEditar } from "@/lib/proyectos";
-import { estaEnRiesgo } from "@/lib/riesgo";
+import { estaEnRiesgo, semaforo } from "@/lib/riesgo";
 import { requerirUsuario } from "@/lib/sesion";
 import { ESTATUS_REQUERIMIENTO, TIPOS_REQUERIMIENTO } from "@/lib/constantes";
 import { hoyMx } from "@/lib/riesgo";
@@ -85,92 +87,110 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
   const ejercido = ultimo?.ejercidoMxn ?? 0;
   const riesgo = estaEnRiesgo(p);
 
-  const dato = (k: string, v: React.ReactNode) => (
-    <div>
-      <dt className="text-xs uppercase text-slate-500">{k}</dt>
-      <dd className="font-medium">{v}</dd>
-    </div>
+  const dato = (k: string, v: React.ReactNode, clase = "") => (
+    <>
+      <dt className="text-slate-500">{k}</dt>
+      <dd className={`font-semibold ${clase}`}>{v}</dd>
+    </>
   );
+  const sem = semaforo(p);
+  const estilo = ESTILO_SEMAFORO[sem];
+  const pctEjercido = p.presupuestoMxn > 0 ? (ejercido / p.presupuestoMxn) * 100 : 0;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start gap-4">
-        <div>
-          <p className="text-sm text-slate-500">{p.folio} · {p.categoria} · {fila.tipo ?? "Sin tipo"}</p>
-          <h1 className="text-2xl font-semibold">{p.nombre}</h1>
-        </div>
-        <span
-          className={`rounded-full px-3 py-1 text-sm font-medium ${
-            riesgo ? "bg-red-100 text-red-700" : p.estatus === "Finalizado" ? "bg-green-100 text-green-700" : "bg-sky-100 text-sky-800"
-          }`}
-        >
-          {riesgo ? `En riesgo · ${p.estatus}` : p.estatus}
-        </span>
-        {editable && (
-          <Link href={`/proyectos/${id}/editar`} className="boton-secundario ml-auto">Editar</Link>
-        )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/proyectos" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-sky-700 hover:underline">
+          <IconoAtras size={18} />Proyectos
+        </Link>
+        {editable && <Link href={`/proyectos/${id}/editar`} className="boton-secundario min-h-11 px-4">Editar</Link>}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <header className="space-y-2.5">
+        <p className="eyebrow">{p.folio} · {p.categoria} · {fila.tipo ?? "Sin tipo"}</p>
+        <h1 className="titulo">{p.nombre}</h1>
+        <div className="flex flex-wrap gap-2 text-sm font-bold">
+          <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 ${estilo.chip}`}>
+            <PuntoSemaforo s={sem} />
+            {cuandoVence(sem, p.fechaCompromiso, hoyMx(), p.estatus)}
+          </span>
+          <span className="rounded-full bg-sky-100 px-3 py-1 text-sky-800">{p.estatus}</span>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
+            {fila.planta ? `${fila.codigo ? `${fila.codigo} · ` : ""}${fila.planta}` : "Planta por definir"}
+          </span>
+        </div>
+      </header>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
         <div className="tarjeta">
-          <p className="text-sm text-slate-500">Avance</p>
-          <p className="text-3xl font-semibold">{avance.toFixed(0)}%</p>
-          <div className="mt-2 h-2 rounded bg-slate-100">
-            <div className="h-2 rounded bg-sky-600" style={{ width: `${Math.min(avance, 100)}%` }} />
+          <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Avance</p>
+          <p className="mt-1.5 text-3xl font-extrabold text-titulo">{avance.toFixed(0)}%</p>
+          <div className="mt-2 h-2 rounded-full bg-slate-100">
+            <div className="h-2 rounded-full bg-sky-600" style={{ width: `${Math.min(avance, 100)}%` }} />
           </div>
+          <p className="mt-1.5 text-sm text-slate-500">{ultimo ? `Último registro: ${fecha(ultimo.fecha)}` : "Sin avances todavía"}</p>
         </div>
         <div className="tarjeta">
-          <p className="text-sm text-slate-500">Ejercido / Presupuesto</p>
-          <p className="text-3xl font-semibold">{mxn.format(ejercido)}</p>
-          <p className="text-sm text-slate-500">
-            de {mxn.format(p.presupuestoMxn)}
-            {p.presupuestoMxn > 0 && ` (${((ejercido / p.presupuestoMxn) * 100).toFixed(0)}%)`}
-          </p>
+          <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Ejercido / presupuesto</p>
+          <p className="mt-1.5 text-3xl font-extrabold text-titulo">{mxnCorto(ejercido)}</p>
+          <div className="mt-2 h-2 rounded-full bg-slate-100">
+            <div className="h-2 rounded-full bg-lala" style={{ width: `${Math.min(pctEjercido, 100)}%` }} />
+          </div>
+          <p className="mt-1.5 text-sm text-slate-500">{pctEjercido.toFixed(0)}% de {mxn.format(p.presupuestoMxn)}</p>
         </div>
-        <div className="tarjeta">
-          <p className="text-sm text-slate-500">Fecha compromiso</p>
-          <p className={`text-3xl font-semibold ${riesgo ? "text-red-600" : ""}`}>{fecha(p.fechaCompromiso)}</p>
-          <p className="text-sm text-slate-500">Inicio {fecha(p.fechaInicio)}</p>
+        <div className={`rounded-2xl border p-5 ${riesgo ? "border-red-200 bg-red-50" : "tarjeta"}`}>
+          <p className={`text-xs font-bold tracking-wider uppercase ${riesgo ? "text-red-700" : "text-slate-500"}`}>Fecha compromiso</p>
+          <p className={`mt-1.5 text-3xl font-extrabold ${riesgo ? "text-red-700" : "text-titulo"}`}>{fecha(p.fechaCompromiso)}</p>
+          <p className={`mt-1.5 text-sm ${riesgo ? "text-red-700" : "text-slate-500"}`}>Inicio {fecha(p.fechaInicio)}</p>
         </div>
       </div>
 
-      <dl className="tarjeta grid gap-4 md:grid-cols-4">
-        {dato("Planta / CEDIS", fila.planta ? `${fila.codigo ? `${fila.codigo} · ` : ""}${fila.planta}` : "Sin definir")}
-        {dato("Líder", fila.lider ?? "—")}
-        {dato("Sponsor", p.sponsor ?? "—")}
-        {dato("Ahorro anual esperado", p.ahorroAnualMxn != null ? mxn.format(p.ahorroAnualMxn) : "—")}
-      </dl>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <section className="tarjeta space-y-3">
+          <h2 className="text-lg font-extrabold text-titulo">Datos del proyecto</h2>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm">
+            {dato("Líder", fila.lider ?? "—")}
+            {dato("Sponsor", p.sponsor ?? "—")}
+            {dato("Tipo", fila.tipo ?? "—")}
+            {dato("Presupuesto", mxn.format(p.presupuestoMxn))}
+            {dato("Ahorro anual", p.ahorroAnualMxn != null ? mxn.format(p.ahorroAnualMxn) : "—")}
+            {dato("Compromiso", fecha(p.fechaCompromiso), riesgo ? "text-red-700" : "")}
+          </dl>
+        </section>
+        <section className="tarjeta space-y-4">
+          <div>
+            <h2 className="text-lg font-extrabold text-titulo">Contexto</h2>
+            <p className="mt-1 whitespace-pre-line text-slate-700">{p.contexto}</p>
+          </div>
+          {p.objetivo && (
+            <div>
+              <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">Objetivo</h3>
+              <p className="mt-1 whitespace-pre-line text-slate-700">{p.objetivo}</p>
+            </div>
+          )}
+          {p.beneficio && (
+            <div>
+              <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">Beneficio esperado</h3>
+              <p className="mt-1 whitespace-pre-line text-slate-700">{p.beneficio}</p>
+            </div>
+          )}
+        </section>
+      </div>
 
-      <section className="tarjeta space-y-3">
-        <div>
-          <h2 className="text-sm font-semibold uppercase text-slate-500">Contexto</h2>
-          <p className="whitespace-pre-line">{p.contexto}</p>
+      <nav aria-label="Secciones del proyecto" className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <div className="flex gap-1 rounded-2xl border border-slate-100 bg-superficie p-1.5 shadow-(--sombra)">
+          {PESTANAS.map(([k, t]) => (
+            <Link
+              key={k}
+              href={`/proyectos/${id}?tab=${k}`}
+              scroll={false}
+              aria-current={tab === k ? "page" : undefined}
+              className={`flex min-h-10 items-center gap-1.5 rounded-xl px-4 text-sm whitespace-nowrap transition-colors ${tab === k ? "bg-marca font-bold text-white" : "font-semibold text-slate-600 hover:bg-slate-100"}`}
+            >
+              {t} {conteo[k] > 0 && <span className="text-xs opacity-75">{conteo[k]}</span>}
+            </Link>
+          ))}
         </div>
-        {p.objetivo && (
-          <div>
-            <h2 className="text-sm font-semibold uppercase text-slate-500">Objetivo</h2>
-            <p className="whitespace-pre-line">{p.objetivo}</p>
-          </div>
-        )}
-        {p.beneficio && (
-          <div>
-            <h2 className="text-sm font-semibold uppercase text-slate-500">Beneficio esperado</h2>
-            <p className="whitespace-pre-line">{p.beneficio}</p>
-          </div>
-        )}
-      </section>
-
-      <nav className="flex gap-1 border-b border-slate-200">
-        {PESTANAS.map(([k, t]) => (
-          <Link
-            key={k}
-            href={`/proyectos/${id}?tab=${k}`}
-            scroll={false}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? "border-sky-700 font-medium text-sky-800" : "border-transparent text-slate-500 hover:text-slate-800"}`}
-          >
-            {t} {conteo[k] > 0 && <span className="ml-1 rounded-full bg-slate-100 px-2 text-xs">{conteo[k]}</span>}
-          </Link>
-        ))}
       </nav>
 
       {tab === "avances" && (
@@ -226,7 +246,7 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
                           </a>
                           {editable && (
                             <span className="absolute right-1 top-1">
-                              <BotonAccion accion={borrarAdjunto.bind(null, id, f.id)} confirmar={`¿Borrar ${f.nombre}?`} className="rounded bg-white/90 px-1.5 text-xs text-red-600 shadow">✕</BotonAccion>
+                              <BotonAccion accion={borrarAdjunto.bind(null, id, f.id)} confirmar={`¿Borrar ${f.nombre}?`} className="rounded bg-superficie/90 px-1.5 text-xs text-red-600 shadow">✕</BotonAccion>
                             </span>
                           )}
                         </div>

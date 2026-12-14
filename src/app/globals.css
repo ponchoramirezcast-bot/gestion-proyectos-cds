@@ -1,23 +1,158 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Colores de marca. Las escalas slate/sky/red/green/amber de Tailwind se
+ * redefinen aquí para que TODAS las pantallas tomen la marca (morado Proyectos,
+ * azul y rojo Lala) y cambien solas entre modo claro y oscuro.
+ */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --color-superficie: var(--superficie);
+  --color-marca: var(--marca);
+  --color-marca-hover: var(--marca-hover);
+  --color-titulo: var(--titulo);
+  --color-lala: var(--lala);
+  --color-menu: var(--menu);
+  --color-menu-activo: var(--menu-activo);
+}
+
+:root {
+  --superficie: #ffffff;
+  --marca: #3a1d9f;
+  --marca-hover: #2a1577;
+  --titulo: #2a1577;
+  --lala: #164193;
+  --menu: #2a1577;
+  --menu-activo: #ffffff;
+  --sombra: 0 1px 2px rgb(42 21 119 / 0.06), 0 8px 24px -12px rgb(42 21 119 / 0.12);
+
+  --color-slate-50: #f4f3fa;
+  --color-slate-100: #eceaf5;
+  --color-slate-200: #dcd8ee;
+  --color-slate-300: #c4bee0;
+  --color-slate-400: #8f8ab3;
+  --color-slate-500: #625e87;
+  --color-slate-600: #4f4a75;
+  --color-slate-700: #3a3466;
+  --color-slate-800: #2a2550;
+  --color-slate-900: #1b1540;
+
+  --color-sky-50: #f4f1ff;
+  --color-sky-100: #eeeafb;
+  --color-sky-200: #d9d0ff;
+  --color-sky-300: #b7a8ff;
+  --color-sky-400: #8f7bea;
+  --color-sky-500: #6a52d6;
+  --color-sky-600: #4b2fbf;
+  --color-sky-700: #3a1d9f;
+  --color-sky-800: #2a1577;
+  --color-sky-900: #1d0f55;
+
+  --color-red-50: #fff1f1;
+  --color-red-100: #ffe1e2;
+  --color-red-200: #f7c9cb;
+  --color-red-500: #d3121a;
+  --color-red-600: #c3111a;
+  --color-red-700: #a30d14;
+
+  --color-green-50: #e9f7ef;
+  --color-green-100: #d9f1e3;
+  --color-green-500: #1e9e55;
+  --color-green-600: #1b8a4a;
+  --color-green-700: #1e7a46;
+
+  --color-amber-50: #fff6e5;
+  --color-amber-100: #ffedc7;
+  --color-amber-200: #fbdc9a;
+  --color-amber-500: #e8a400;
+  --color-amber-600: #a86f00;
+  --color-amber-700: #8a4b00;
+  --color-amber-800: #6e3c00;
+}
+
+.dark {
+  color-scheme: dark;
+  --superficie: #1c1544;
+  --marca: #6d55e0;
+  --marca-hover: #7f69ec;
+  --titulo: #f1eeff;
+  --lala: #7fa6f0;
+  --menu: #1a1240;
+  --menu-activo: #3a1d9f;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.3);
+
+  --color-slate-50: #120c2e;
+  --color-slate-100: #231b52;
+  --color-slate-200: #2e2563;
+  --color-slate-300: #3f348a;
+  --color-slate-400: #7d75b5;
+  --color-slate-500: #aaa4d2;
+  --color-slate-600: #c0bbe3;
+  --color-slate-700: #d3cff0;
+  --color-slate-800: #e4e1f8;
+  --color-slate-900: #edebfa;
+
+  --color-sky-50: #1d1648;
+  --color-sky-100: #2a2066;
+  --color-sky-200: #3a2e86;
+  --color-sky-300: #5a48c0;
+  --color-sky-400: #7e69e6;
+  --color-sky-500: #8f7bea;
+  --color-sky-600: #9b86ff;
+  --color-sky-700: #b7a8ff;
+  --color-sky-800: #c9beff;
+  --color-sky-900: #e2dcff;
+
+  --color-red-50: #2a1020;
+  --color-red-100: #3b1420;
+  --color-red-200: #5a1e2e;
+  --color-red-500: #ff6b6f;
+  --color-red-600: #ff8084;
+  --color-red-700: #ff9a9d;
+
+  --color-green-50: #0f2a1d;
+  --color-green-100: #143824;
+  --color-green-500: #4cc98a;
+  --color-green-600: #5fd39a;
+  --color-green-700: #7addab;
+
+  --color-amber-50: #2e2210;
+  --color-amber-100: #3d2c12;
+  --color-amber-200: #5a4116;
+  --color-amber-500: #f5b942;
+  --color-amber-600: #f5b942;
+  --color-amber-700: #f7c766;
+  --color-amber-800: #f9d58c;
 }
 
 @layer components {
   .campo {
-    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100;
+    @apply w-full rounded-xl border border-slate-200 bg-superficie px-3.5 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-sky-500 focus:ring-4 focus:ring-sky-100;
   }
   .etiqueta {
-    @apply mb-1 block text-sm font-medium text-slate-700;
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
   }
   .boton {
-    @apply inline-flex items-center justify-center rounded-md bg-sky-700 px-4 py-2 text-sm font-medium text-white hover:bg-sky-800 disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-marca-hover disabled:opacity-50;
   }
   .boton-secundario {
-    @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-50;
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-superficie px-3 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-50;
   }
   .tarjeta {
-    @apply rounded-lg border border-slate-200 bg-white p-5 shadow-sm;
+    @apply rounded-2xl border border-slate-100 bg-superficie p-5 shadow-(--sombra);
+  }
+  .eyebrow {
+    @apply text-xs font-extrabold tracking-[0.14em] text-red-600 uppercase;
+  }
+  .titulo {
+    @apply text-2xl font-extrabold tracking-tight text-titulo md:text-3xl;
+  }
+  .chip {
+    @apply inline-flex min-h-9 shrink-0 items-center rounded-full border border-slate-200 bg-superficie px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-sky-300;
+  }
+  .chip-activo {
+    @apply border-marca bg-marca text-white hover:border-marca;
   }
 }

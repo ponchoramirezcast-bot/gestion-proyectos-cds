@@ -12,7 +12,7 @@ export default async function CatalogosPage() {
   const tiposUbicacion = [...new Set(ubicaciones.map((u) => u.tipo))].sort();
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-semibold">Catálogos</h1>
+      <h1 className="titulo">Catálogos</h1>
       <TablaUbicaciones ubicaciones={ubicaciones} tipos={tiposUbicacion} />
       <TiposInversion tipos={tipos} />
     </div>
