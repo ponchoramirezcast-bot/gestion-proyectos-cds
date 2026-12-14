@@ -23,9 +23,14 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
   const hoy = hoyMx();
 
   const todos = await proyectosConSemaforo(hoy);
-  const codigos = [...new Set(todos.map((p) => p.codigo).filter((c): c is string => !!c))].sort();
+  // Plantas con al menos un proyecto: salen solas al cargar proyectos o plantas nuevas.
+  // Se muestra el código corto (Catálogos) si existe; si no, el nombre.
+  const plantas = [...new Map(todos.map((p) => [p.ubicacionId === null ? "sin" : String(p.ubicacionId), p.codigo ?? p.planta ?? "Sin planta"])).entries()]
+    .sort(([a, x], [b, y]) => (a === "sin" ? 1 : b === "sin" ? -1 : x.localeCompare(y, "es")));
+  const coincidePlanta = (p: { ubicacionId: number | null }) =>
+    !planta || (planta === "sin" ? p.ubicacionId === null : String(p.ubicacionId) === planta);
   const proyectos = todos.filter(
-    (p) => (!planta || p.codigo === planta) && (!cat || p.categoria === cat) && p.estatus !== "Cancelado",
+    (p) => coincidePlanta(p) && (!cat || p.categoria === cat) && p.estatus !== "Cancelado",
   );
 
   const presupuesto = proyectos.reduce((s, p) => s + p.presupuestoMxn, 0);
@@ -65,8 +70,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
       <div className="space-y-2">
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filtrar por planta">
           <Link href={url({ planta: null })} className={`chip ${!planta ? "chip-activo" : ""}`}>Todas las plantas</Link>
-          {codigos.map((c) => (
-            <Link key={c} href={url({ planta: c })} className={`chip ${planta === c ? "chip-activo" : ""}`}>{c}</Link>
+          {plantas.map(([id, nombre]) => (
+            <Link key={id} href={url({ planta: id })} className={`chip ${planta === id ? "chip-activo" : ""}`}>{nombre}</Link>
           ))}
         </div>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filtrar por categoría">
@@ -116,7 +121,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
           <div key={e} className="flex items-center justify-between gap-2 rounded-2xl bg-superficie px-4 py-3 shadow-(--sombra)">
             <span className="text-[13px] font-semibold text-slate-700">{e}</span>
             <span className={`text-xl font-extrabold ${e === "En ejecución" ? "text-lala" : e === "Finalizado" ? "text-green-700" : "text-slate-500"}`}>
-              {todos.filter((p) => p.estatus === e && (!planta || p.codigo === planta) && (!cat || p.categoria === cat)).length}
+              {todos.filter((p) => p.estatus === e && coincidePlanta(p) && (!cat || p.categoria === cat)).length}
             </span>
           </div>
         ))}

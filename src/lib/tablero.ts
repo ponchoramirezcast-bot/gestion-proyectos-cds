@@ -20,6 +20,7 @@ export async function proyectosConSemaforo(hoy: string) {
         presupuestoMxn: schema.proyectos.presupuestoMxn,
         planta: schema.ubicaciones.nombre,
         codigo: schema.ubicaciones.codigo,
+        ubicacionId: schema.proyectos.ubicacionId,
       })
       .from(schema.proyectos)
       .leftJoin(schema.ubicaciones, eq(schema.proyectos.ubicacionId, schema.ubicaciones.id)),
