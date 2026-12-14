@@ -9,7 +9,7 @@ export default async function NuevoProyectoPage() {
   const opciones = await opcionesFormulario();
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Nuevo proyecto</h1>
+      <h1 className="titulo">Nuevo proyecto</h1>
       <FormularioProyecto
         accion={crearProyecto}
         opciones={opciones}
