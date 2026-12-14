@@ -16,7 +16,7 @@ export default async function EditarProyectoPage({ params }: PageProps<"/proyect
   const texto = (x: unknown) => (x == null ? "" : String(x));
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Editar {p.folio}</h1>
+      <h1 className="titulo">Editar {p.folio}</h1>
       <FormularioProyecto
         accion={actualizarProyecto.bind(null, id)}
         opciones={opciones}

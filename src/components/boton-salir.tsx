@@ -2,19 +2,23 @@
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { IconoSalir } from "./iconos";
 
-export function BotonSalir() {
+export function BotonSalir({ className = "" }: { className?: string }) {
   const router = useRouter();
   return (
     <button
-      className="text-sm text-slate-300 hover:text-white"
+      type="button"
+      aria-label="Cerrar sesión"
+      title="Cerrar sesión"
+      className={`inline-flex size-11 items-center justify-center rounded-xl border transition-colors ${className}`}
       onClick={async () => {
         await authClient.signOut();
         router.push("/login");
         router.refresh();
       }}
     >
-      Salir
+      <IconoSalir />
     </button>
   );
 }
