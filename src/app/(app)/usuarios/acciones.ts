@@ -51,9 +51,20 @@ export async function restablecerContrasena(_prev: Resultado, formData: FormData
   const nueva = String(formData.get("password") ?? "");
   if (nueva.length < 8) return { ok: false, mensaje: "Mínimo 8 caracteres." };
   await auth.api.setUserPassword({ body: { userId, newPassword: nueva }, headers: await headers() });
-  await db.update(schema.user).set({ debeCambiarPassword: true }).where(eq(schema.user.id, userId));
+  await db
+    .update(schema.user)
+    .set({ debeCambiarPassword: true, recuperacionSolicitadaAt: null })
+    .where(eq(schema.user.id, userId));
   await auth.api.revokeUserSessions({ body: { userId }, headers: await headers() });
-  return { ok: true, mensaje: "Contraseña temporal asignada." };
+  refresh();
+  return { ok: true, mensaje: "Contraseña temporal asignada. Compártela con la persona; al entrar se le pedirá cambiarla." };
+}
+
+/** Quita el aviso de "Olvidé mi contraseña" sin cambiar nada (por ejemplo, si ya la recordó). */
+export async function descartarSolicitud(userId: string) {
+  await requerirUsuario(["admin"]);
+  await db.update(schema.user).set({ recuperacionSolicitadaAt: null }).where(eq(schema.user.id, userId));
+  refresh();
 }
 
 export async function activarUsuario(userId: string, activo: boolean) {

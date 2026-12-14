@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { CampoContrasena } from "@/components/campo-contrasena";
 import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
@@ -38,15 +40,15 @@ export default function LoginPage() {
         </div>
         <div>
           <label className="etiqueta" htmlFor="password">Contraseña</label>
-          <input id="password" name="password" type="password" required className="campo" autoComplete="current-password" />
+          <CampoContrasena id="password" name="password" required autoComplete="current-password" />
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button className="boton w-full" disabled={cargando}>
           {cargando ? "Entrando…" : "Entrar"}
         </button>
-        <p className="text-xs text-slate-500">
-          ¿Olvidaste tu contraseña? Pide al administrador que te la restablezca.
-        </p>
+        <Link href="/recuperar" className="block text-center text-sm text-slate-600 hover:underline">
+          ¿Olvidaste tu contraseña?
+        </Link>
       </form>
     </main>
   );

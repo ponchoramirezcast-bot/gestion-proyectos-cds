@@ -31,7 +31,7 @@ export async function cambiarContrasena(
   }
   await db
     .update(schema.user)
-    .set({ debeCambiarPassword: false })
+    .set({ debeCambiarPassword: false, recuperacionSolicitadaAt: null })
     .where(eq(schema.user.id, sesion.user.id));
   redirect("/");
 }
