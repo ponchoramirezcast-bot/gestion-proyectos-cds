@@ -14,9 +14,9 @@ import { hoyMx } from "@/lib/riesgo";
 import { GraficaAvance } from "./grafica-avance";
 import {
   agregarHito, agregarRequerimiento, borrarAvance, borrarHito, borrarRequerimiento,
-  borrarAdjunto, cambiarEstatusRequerimiento, comentar, marcarHito, registrarAvance, subirAdjunto,
+  borrarAdjunto, cambiarEstatusRequerimiento, comentar, editarAvance, marcarHito, registrarAvance, subirAdjunto,
 } from "./seguimiento-acciones";
-import { FormularioAvance } from "./formulario-avance";
+import { AvanceEditable, FormularioAvance } from "./formulario-avance";
 import { archivosDisponibles, esImagen } from "@/lib/archivos";
 import { BotonAccion, FormularioSimple, SelectorAccion } from "./seguimiento-ui";
 
@@ -52,11 +52,13 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
   const { p } = fila;
 
   const autor = alias(schema.user, "autor");
+  const editorAvance = alias(schema.user, "editor_avance");
   const [avances, requerimientos, hitos, comentarios, adjuntos] = await Promise.all([
     db
-      .select({ a: schema.avances, autor: autor.name })
+      .select({ a: schema.avances, autor: autor.name, editor: editorAvance.name })
       .from(schema.avances)
       .leftJoin(autor, eq(schema.avances.autorId, autor.id))
+      .leftJoin(editorAvance, eq(schema.avances.editadoPor, editorAvance.id))
       .where(eq(schema.avances.proyectoId, id))
       .orderBy(desc(schema.avances.fecha), desc(schema.avances.id)),
     db.select().from(schema.requerimientos).where(eq(schema.requerimientos.proyectoId, id)).orderBy(asc(schema.requerimientos.id)),
@@ -217,19 +219,29 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
             <p className="text-sm text-slate-500">Aún no hay avances registrados.</p>
           ) : (
             <ol className="space-y-3">
-              {avances.map(({ a, autor }) => (
-                <li key={a.id} className="tarjeta">
-                  <div className="flex flex-wrap items-baseline gap-3">
+              {avances.map(({ a, autor, editor }) => {
+                const encabezado = (
+                  <>
                     <span className="text-lg font-semibold">{a.porcentaje}%</span>
                     <span className="text-sm text-slate-500">{fecha(a.fecha)} · {autor ?? "—"}</span>
                     {a.ejercidoMxn != null && <span className="text-sm text-slate-500">Ejercido {mxn.format(a.ejercidoMxn)}</span>}
-                    {usuario.rol === "admin" && (
-                      <span className="ml-auto"><BotonAccion accion={borrarAvance.bind(null, id, a.id)} confirmar="¿Borrar este avance?">Borrar</BotonAccion></span>
+                    {a.editadoAt && (
+                      <span className="text-xs text-slate-400" title={a.editadoAt.toLocaleString("es-MX", { timeZone: "America/Mexico_City" })}>
+                        (editado{editor ? ` por ${editor}` : ""})
+                      </span>
                     )}
-                  </div>
-                  <p className="mt-2 whitespace-pre-line">{a.comentario}</p>
-                  {a.siguientePaso && <p className="mt-1 text-sm text-slate-600"><strong>Siguiente paso:</strong> {a.siguientePaso}</p>}
-                  {adjuntosPorAvance.get(a.id) && (
+                  </>
+                );
+                const borrar = usuario.rol === "admin" && (
+                  <BotonAccion accion={borrarAvance.bind(null, id, a.id)} confirmar="¿Borrar este avance?">Borrar</BotonAccion>
+                );
+                const cuerpo = (
+                  <>
+                    <p className="mt-2 whitespace-pre-line">{a.comentario}</p>
+                    {a.siguientePaso && <p className="mt-1 text-sm text-slate-600"><strong>Siguiente paso:</strong> {a.siguientePaso}</p>}
+                  </>
+                );
+                const archivos = adjuntosPorAvance.get(a.id) && (
                     <div className="mt-3 flex flex-wrap gap-3">
                       {adjuntosPorAvance.get(a.id)!.map((f) => (
                         <div key={f.id} className="group relative">
@@ -252,9 +264,38 @@ export default async function ProyectoPage({ params, searchParams }: PageProps<"
                         </div>
                       ))}
                     </div>
-                  )}
-                </li>
-              ))}
+                );
+                if (!editable) {
+                  return (
+                    <li key={a.id} className="tarjeta">
+                      <div className="flex flex-wrap items-baseline gap-3">{encabezado}</div>
+                      {cuerpo}
+                      {archivos}
+                    </li>
+                  );
+                }
+                return (
+                  <AvanceEditable
+                    key={a.id}
+                    encabezado={encabezado}
+                    acciones={borrar}
+                    cuerpo={cuerpo}
+                    archivos={archivos}
+                    editar={editarAvance.bind(null, id, a.id)}
+                    subir={subirAdjunto.bind(null, id)}
+                    permiteArchivos={archivosDisponibles()}
+                    campos={
+                      <>
+                        <div><label className="etiqueta">Fecha</label><input type="date" name="fecha" defaultValue={a.fecha} max={hoyMx()} required className="campo" /></div>
+                        <div><label className="etiqueta">% de avance</label><input type="number" name="porcentaje" min={0} max={100} step={1} defaultValue={a.porcentaje} required className="campo" /></div>
+                        <div className="md:col-span-2"><label className="etiqueta">Ejercido acumulado (MXN)</label><input name="ejercidoMxn" inputMode="decimal" defaultValue={a.ejercidoMxn ?? ""} className="campo" /></div>
+                        <div className="md:col-span-2"><label className="etiqueta">¿Qué se hizo?</label><textarea name="comentario" required rows={2} defaultValue={a.comentario} className="campo" /></div>
+                        <div className="md:col-span-2"><label className="etiqueta">Siguiente paso</label><textarea name="siguientePaso" rows={2} defaultValue={a.siguientePaso ?? ""} className="campo" /></div>
+                      </>
+                    }
+                  />
+                );
+              })}
             </ol>
           )}
         </section>

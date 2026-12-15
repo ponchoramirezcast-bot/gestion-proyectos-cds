@@ -58,6 +58,27 @@ export async function registrarAvance(proyectoId: number, _p: Resultado, formDat
   return { ok: true, mensaje: "Avance registrado.", avanceId: nuevo.id };
 }
 
+/** Corrige un avance ya registrado (ej. % o texto equivocado). Deja marca de quién y cuándo. */
+export async function editarAvance(
+  proyectoId: number,
+  avanceId: number,
+  _p: Resultado,
+  formData: FormData,
+): Promise<Resultado> {
+  const usuario = await editor(proyectoId);
+  const r = avanceSchema.safeParse(datos(formData));
+  if (!r.success) return { ok: false, mensaje: r.error.issues[0].message };
+  if (r.data.fecha > hoyMx()) return { ok: false, mensaje: "La fecha del avance no puede ser futura." };
+  const [editado] = await db
+    .update(schema.avances)
+    .set({ ...r.data, editadoAt: new Date(), editadoPor: usuario.id })
+    .where(and(eq(schema.avances.id, avanceId), eq(schema.avances.proyectoId, proyectoId)))
+    .returning({ id: schema.avances.id });
+  if (!editado) return { ok: false, mensaje: "El avance no existe." };
+  refresh();
+  return { ok: true, mensaje: "Avance corregido.", avanceId: editado.id };
+}
+
 export async function borrarAvance(proyectoId: number, avanceId: number) {
   await requerirUsuario(["admin"]);
   const archivos = await db
