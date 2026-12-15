@@ -33,11 +33,20 @@ export function FormularioAvance({
   subir,
   permiteArchivos,
   children,
+  boton = "Registrar avance",
+  alGuardar,
+  alCancelar,
+  className = "tarjeta",
 }: {
   registrar: (p: Resultado, f: FormData) => Promise<Resultado>;
   subir: (avanceId: number, f: FormData) => Promise<Resultado>;
   permiteArchivos: boolean;
   children: ReactNode;
+  boton?: string;
+  /** Si se da, se llama al guardar sin errores (en vez de limpiar el formulario). */
+  alGuardar?: () => void;
+  alCancelar?: () => void;
+  className?: string;
 }) {
   const ref = useRef<HTMLFormElement>(null);
   const router = useRouter();
@@ -80,21 +89,22 @@ export function FormularioAvance({
       }
     }
     setProgreso(null);
-    ref.current?.reset();
+    router.refresh();
+    if (alGuardar && !fallas.length) return alGuardar();
+    if (!alGuardar) ref.current?.reset();
     setEstado(
       fallas.length
         ? { ok: false, mensaje: `Avance guardado, pero falló: ${fallas.join(" ")}` }
-        : { ok: true, mensaje: listos.length ? `Avance registrado con ${listos.length} archivo(s).` : "Avance registrado." },
+        : { ok: true, mensaje: listos.length ? `${r.mensaje} ${listos.length} archivo(s) subido(s).` : r.mensaje },
     );
-    router.refresh();
   }
 
   return (
-    <form ref={ref} onSubmit={enviar} className="tarjeta grid gap-3 md:grid-cols-4">
+    <form ref={ref} onSubmit={enviar} className={`${className} grid gap-3 md:grid-cols-4`}>
       {children}
       {permiteArchivos && (
         <div className="md:col-span-4">
-          <label className="etiqueta">Fotos o documentos (opcional)</label>
+          <label className="etiqueta">{alGuardar ? "Agregar fotos o documentos (opcional)" : "Fotos o documentos (opcional)"}</label>
           <input type="file" name="archivos" multiple accept={ACCEPT} className="campo file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-3 file:py-1" />
           <p className="mt-1 text-xs text-slate-500">
             Hasta 10 archivos de {MAX_BYTES / 1024 / 1024} MB c/u. Las fotos grandes se reducen solas.
@@ -102,9 +112,75 @@ export function FormularioAvance({
         </div>
       )}
       <div className="flex items-center gap-3 md:col-span-4">
-        <button className="boton" disabled={!!progreso}>{progreso ?? "Registrar avance"}</button>
+        <button className="boton" disabled={!!progreso}>{progreso ?? boton}</button>
+        {alCancelar && (
+          <button type="button" className="boton-secundario" disabled={!!progreso} onClick={alCancelar}>Cancelar</button>
+        )}
         {estado?.mensaje && <p className={`text-sm ${estado.ok ? "text-green-700" : "text-red-600"}`}>{estado.mensaje}</p>}
       </div>
     </form>
+  );
+}
+
+/**
+ * Tarjeta de un avance con botón "Editar": muestra el avance o, al editar,
+ * el mismo formulario con los datos actuales para corregirlos.
+ */
+export function AvanceEditable({
+  encabezado,
+  acciones,
+  cuerpo,
+  archivos,
+  campos,
+  editar,
+  subir,
+  permiteArchivos,
+}: {
+  encabezado: ReactNode;
+  acciones?: ReactNode;
+  cuerpo: ReactNode;
+  archivos?: ReactNode;
+  campos: ReactNode;
+  editar: (p: Resultado, f: FormData) => Promise<Resultado>;
+  subir: (avanceId: number, f: FormData) => Promise<Resultado>;
+  permiteArchivos: boolean;
+}) {
+  const [editando, setEditando] = useState(false);
+  if (editando) {
+    return (
+      <li className="tarjeta space-y-3">
+        <p className="text-sm font-semibold text-slate-600">Corregir avance</p>
+        <FormularioAvance
+          registrar={editar}
+          subir={subir}
+          permiteArchivos={permiteArchivos}
+          boton="Guardar cambios"
+          alGuardar={() => setEditando(false)}
+          alCancelar={() => setEditando(false)}
+          className=""
+        >
+          {campos}
+        </FormularioAvance>
+        {archivos && (
+          <div className="border-t pt-3">
+            <p className="text-sm text-slate-600">Archivos actuales (toca ✕ para quitar uno equivocado):</p>
+            {archivos}
+          </div>
+        )}
+      </li>
+    );
+  }
+  return (
+    <li className="tarjeta">
+      <div className="flex flex-wrap items-baseline gap-3">
+        {encabezado}
+        <span className="ml-auto flex gap-2">
+          <button type="button" className="boton-secundario" onClick={() => setEditando(true)}>Editar</button>
+          {acciones}
+        </span>
+      </div>
+      {cuerpo}
+      {archivos}
+    </li>
   );
 }

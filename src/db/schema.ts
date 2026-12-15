@@ -187,6 +187,9 @@ export const avances = sqliteTable(
     siguientePaso: text("siguiente_paso"),
     autorId: text("autor_id").references(() => user.id),
     createdAt: creado(),
+    /** Última corrección del avance (null = nunca se editó) */
+    editadoAt: integer("editado_at", { mode: "timestamp_ms" }),
+    editadoPor: text("editado_por").references(() => user.id),
   },
   (t) => [index("avance_proyecto_idx").on(t.proyectoId, t.fecha)],
 );

@@ -15,6 +15,13 @@
       "when": 1797266332065,
       "tag": "0001_recuperacion_contrasena",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797351468797,
+      "tag": "0002_editar_avances",
+      "breakpoints": true
     }
   ]
 }
